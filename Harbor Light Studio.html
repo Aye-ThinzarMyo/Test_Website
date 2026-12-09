@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Harbor Light Studio</title>
+<meta name="claude:search" content="A one-page React website for a small web design studio. Visitors read the hero, switch between service tabs, and fill in a contact form. Looks like a clean studio landing page with a teal accent, light and dark themes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky slim header, left-aligned hero with a quiet side panel, tabbed services, contact form, footer. */
+:root {
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --fg: #12201f;
+  --muted: #55696a;
+  --line: #d6e0e0;
+  --accent: #0c7c78;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff1f0;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1616; --surface: #142120; --fg: #e8f1f0; --muted: #97aeac;
+    --line: #243736; --accent: #4fc9c3; --accent-fg: #062321; --accent-soft: #15322f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1616; --surface: #142120; --fg: #e8f1f0; --muted: #97aeac;
+  --line: #243736; --accent: #4fc9c3; --accent-fg: #062321; --accent-soft: #15322f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 24px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+nav { display: flex; gap: 20px; font-size: 0.95rem; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; padding-block: 72px 56px; align-items: end; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.9rem); font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 20px 0 28px; }
+.btn {
+  display: inline-block; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer;
+  background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 12px 20px;
+}
+.btn:hover { filter: brightness(1.08); }
+.facts { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+.facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.facts div:last-child { border: 0; padding: 0; }
+.facts dt { color: var(--muted); font-size: 0.9rem; }
+.facts dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+section h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin-bottom: 8px; }
+section .sub { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.tab {
+  font: 500 0.95rem var(--font-body); color: var(--fg); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+.panel h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.panel p { margin: 0; color: var(--muted); }
+.panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; align-content: start; }
+.panel li { padding-left: 22px; position: relative; }
+.panel li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 10px; height: 2px; background: var(--accent); }
+
+form { display: grid; gap: 16px; max-width: 560px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 0.95rem; }
+input, textarea {
+  font: 400 1rem var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; width: 100%;
+}
+textarea { min-height: 120px; resize: vertical; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: 14px 16px; max-width: 560px; }
+footer { padding-block: 32px 8px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .hero, .panel { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 44px 36px; gap: 28px; }
+  .panel { padding: 20px; gap: 20px; }
+  nav { gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .tab { transition: filter .15s, background .15s; }
+}
+</style>
+
+<div id="root"><p style="padding:24px">Loading…</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function () {
+  var h = React.createElement;
+  var useState = React.useState;
+
+  var SERVICES = [
+    { id: "sites", label: "Websites", title: "Fast sites that load in under two seconds",
+      text: "Single-page sites and small multi-page sites built in React, checked on a mid-range phone before they ship.",
+      points: ["Layout and copy planning", "Responsive build for phone and desktop", "Contact form and basic analytics", "Handover with a short edit guide"] },
+    { id: "brand", label: "Branding", title: "A logo and palette you can actually use",
+      text: "A compact identity kit: wordmark, two typefaces, a colour palette and a one-page usage sheet.",
+      points: ["Wordmark and simple symbol", "Colour palette with light and dark variants", "Type pairing and sizes", "Files for web and print"] },
+    { id: "care", label: "Care plan", title: "Someone to call after launch",
+      text: "Monthly updates, small content changes and a yearly review of speed, links and security basics.",
+      points: ["Up to three content edits a month", "Domain and hosting renewals tracked", "Broken link and uptime checks", "Reply within one working day"] }
+  ];
+
+  function Header() {
+    return h("header", { className: "top" },
+      h("div", { className: "wrap" },
+        h("a", { className: "brand", href: "#top" }, h("i"), "Harbor Light Studio"),
+        h("nav", null,
+          h("a", { href: "#services" }, "Services"),
+          h("a", { href: "#contact" }, "Contact"))));
+  }
+
+  function Hero() {
+    return h("div", { className: "hero", id: "top" },
+      h("div", null,
+        h("h1", null, "Small websites, built ", h("em", null, "carefully"), "."),
+        h("p", { className: "lead" }, "We design and build one-page sites for shops, makers and local services. You get a page that is quick, clear and easy to update."),
+        h("a", { className: "btn", href: "#contact" }, "Start a project")),
+      h("dl", { className: "facts" },
+        [["Typical build", "2 weeks"], ["Page weight", "under 300 KB"], ["Works from", "320 px wide"], ["Updates", "included, year one"]]
+          .map(function (r) { return h("div", { key: r[0] }, h("dt", null, r[0]), h("dd", null, r[1])); })));
+  }
+
+  function Services() {
+    var s = useState(SERVICES[0].id), active = s[0], setActive = s[1];
+    var item = SERVICES.filter(function (x) { return x.id === active; })[0];
+    return h("section", { id: "services" },
+      h("h2", null, "What we do"),
+      h("p", { className: "sub" }, "Pick a service to see what is included."),
+      h("div", { className: "tabs", role: "tablist" },
+        SERVICES.map(function (x) {
+          return h("button", {
+            key: x.id, role: "tab", className: "tab", "aria-selected": x.id === active,
+            onClick: function () { setActive(x.id); }
+          }, x.label);
+        })),
+      h("div", { className: "panel", role: "tabpanel" },
+        h("div", null, h("h3", null, item.title), h("p", null, item.text)),
+        h("ul", null, item.points.map(function (p) { return h("li", { key: p }, p); }))));
+  }
+
+  function Contact() {
+    var a = useState({ name: "", email: "", message: "" }), f = a[0], setF = a[1];
+    var b = useState(false), done = b[0], setDone = b[1];
+    function on(k) { return function (e) { var n = Object.assign({}, f); n[k] = e.target.value; setF(n); }; }
+    return h("section", { id: "contact" },
+      h("h2", null, "Tell us about your page"),
+      h("p", { className: "sub" }, "Two or three sentences is enough to start."),
+      done
+        ? h("div", { className: "note", role: "status" }, "Thanks, " + (f.name || "friend") + ". This form is a layout sample and does not send anything yet. Connect it to your email or form service when the site goes live.")
+        : h("form", { onSubmit: function (e) { e.preventDefault(); setDone(true); } },
+            h("label", { htmlFor: "f-name" }, "Name", h("input", { id: "f-name", required: true, value: f.name, onChange: on("name"), autoComplete: "name" })),
+            h("label", { htmlFor: "f-email" }, "Email", h("input", { id: "f-email", type: "email", required: true, value: f.email, onChange: on("email"), autoComplete: "email" })),
+            h("label", { htmlFor: "f-msg" }, "What do you need?", h("textarea", { id: "f-msg", required: true, value: f.message, onChange: on("message") })),
+            h("div", null, h("button", { className: "btn", type: "submit" }, "Send message"))));
+  }
+
+  function App() {
+    return h(React.Fragment, null,
+      h(Header),
+      h("main", { className: "wrap" }, h(Hero), h(Services), h(Contact)),
+      h("footer", { className: "wrap" }, "Harbor Light Studio. Sample content: replace the text, name and services with your own."));
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+</script>
+
+</body></html>
