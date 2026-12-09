@@ -166,9 +166,9 @@ export default function App() {
         {/* <Services />
         <Contact /> */}
        
-{/* <ChatProvider host="https://cpbxapi.agbisp.net" site="WaWdGTxnHQjiHKZXw9HF1yka">
+<ChatProvider host="https://cpbxapi.agbisp.net" site="WaWdGTxnHQjiHKZXw9HF1yka">
   <ChatBubble />
-</ChatProvider> */}
+</ChatProvider>
       </main>
       <footer className="wrap">Harbor Light Studio. Sample content: replace the text, name and services with your own.</footer>
     </>
