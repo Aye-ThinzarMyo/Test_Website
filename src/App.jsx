@@ -165,7 +165,8 @@ export default function App() {
         <Hero />
         <Services />
         <Contact />
-        <ChatProvider host="https://chat.octovoz.com" site="CNAzmZ8D3VXUgYP4XCnEqpuk">
+       
+<ChatProvider host="https://cpbxapi.agbisp.net" site="WaWdGTxnHQjiHKZXw9HF1yka">
   <ChatBubble />
 </ChatProvider>
       </main>
