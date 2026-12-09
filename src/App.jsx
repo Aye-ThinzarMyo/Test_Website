@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { ChatProvider, ChatBubble } from "@octovoz/chat-react";
+
 
 const SERVICES = [
   {
@@ -163,6 +165,9 @@ export default function App() {
         <Hero />
         <Services />
         <Contact />
+        <ChatProvider host="https://chat.octovoz.com" site="BucKYvy9sq3kqJ6ZVCvCPXaN">
+          <ChatBubble />
+      </ChatProvider>
       </main>
       <footer className="wrap">Harbor Light Studio. Sample content: replace the text, name and services with your own.</footer>
     </>
