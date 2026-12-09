@@ -163,8 +163,8 @@ export default function App() {
       <Header />
       <main className="wrap">
         <Hero />
-        {/* <Services />
-        <Contact /> */}
+        <Services />
+        <Contact />
        
 <ChatProvider host="https://cpbxapi.agbisp.net" site="WaWdGTxnHQjiHKZXw9HF1yka">
   <ChatBubble />
